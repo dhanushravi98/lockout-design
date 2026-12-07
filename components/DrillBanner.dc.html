@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@keyframes ds-live{0%{box-shadow:0 0 0 0 rgba(37,57,92,.45)}70%{box-shadow:0 0 0 8px rgba(37,57,92,0)}100%{box-shadow:0 0 0 0 rgba(37,57,92,0)}}.ds-live{flex:none;width:9px;height:9px;border-radius:999px;background:#25395c;animation:ds-live 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.ds-live{animation:none}}</style>
+</helmet>
+<div role="status" style="{{ cardStyle }}">
+  <div style="{{ iconWrap }}"><dc-import name="Icon" icon="{{ icon }}" weight="fill" size="22" color="#ffffff" hint-size="22px,22px"></dc-import></div>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><dc-import name="Pill" label="DRILL" variant="solid" size="xs" hint-size="60px,20px"></dc-import><span style="font-size:17px;font-weight:700;line-height:1.25;color:{{ titleColor }}">{{ title }}</span><sc-if value="{{ live }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px"><span class="ds-live"></span><span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#25395c">LIVE</span></span></sc-if></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px"><sc-for list="{{ meta }}" as="m" hint-placeholder-count="3"><span style="{{ metaStyle }}"><dc-import name="Icon" icon="{{ m.icon }}" weight="regular" size="16" color="{{ metaIcon }}" hint-size="16px,16px"></dc-import>{{ m.text }}</span></sc-for></div>
+    <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.5;color:#374151">School's note: {{ note }}</span></sc-if>
+    <span style="display:inline-flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.4;color:#4b5563"><span style="flex:none;padding-top:1px;line-height:0"><dc-import name="Icon" icon="info" weight="regular" size="16" color="#6b7280" hint-size="16px,16px"></dc-import></span>{{ foot }}</span>
+  </div>
+  <sc-if value="{{ canAck }}" hint-placeholder-val="{{ true }}"><div style="flex:none;align-self:center"><dc-import name="Button" label="Acknowledge" variant="secondary" height="40" onClick="{{ onAck }}" hint-size="150px,40px"></dc-import></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:820,&quot;height&quot;:150},&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;scheduled&quot;,&quot;options&quot;:[&quot;scheduled&quot;,&quot;upcoming&quot;,&quot;running&quot;,&quot;rescheduled&quot;,&quot;cancelled&quot;],&quot;tsType&quot;:&quot;&#x27;scheduled&#x27;|&#x27;upcoming&#x27;|&#x27;running&#x27;|&#x27;rescheduled&#x27;|&#x27;cancelled&#x27;&quot;},&quot;school&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Bath Middle School&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;alertType&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Lockdown + Secure mode&quot;,&quot;options&quot;:[&quot;Lockdown&quot;,&quot;Secure mode&quot;,&quot;Lockdown + Secure mode&quot;],&quot;tsType&quot;:&quot;&#x27;Lockdown&#x27;|&#x27;Secure mode&#x27;|&#x27;Lockdown + Secure mode&#x27;&quot;},&quot;when&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Thu, Nov 12, 9:30 AM&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;duration&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1 hour&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;endTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;10:30 AM&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;note&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;oldTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;newTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onAcknowledge&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, k = p.kind || 'scheduled';
+    const card = (bg, bd) => 'box-sizing:border-box;width:100%;border-radius:18px;border:1px solid ' + bd + ';background:' + bg + ';box-shadow:0 8px 24px rgba(37,57,92,.08);padding:14px 20px 14px 16px;display:flex;align-items:flex-start;gap:16px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#111827';
+    const wrap = (g, ring) => 'flex:none;width:44px;height:44px;border-radius:999px;background:' + g + ';box-shadow:0 0 0 4px ' + ring + ';display:flex;align-items:center;justify-content:center;margin-top:2px';
+    const chip = (bd, col) => 'display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid ' + bd + ';font-size:13px;font-weight:600;color:' + col;
+    const grey = k === 'cancelled';
+    const S = grey
+      ? { c: card('linear-gradient(135deg,#f1f3f6 0%,#f8f9fb 60%,#ffffff 100%)', '#dfe3ea'), w: wrap('linear-gradient(135deg,#6b7280,#9aa1ac)', 'rgba(107,114,128,.12)'), t: '#374151', m: chip('#dfe3ea', '#374151'), mi: '#6b7280' }
+      : { c: card('linear-gradient(135deg,#eaf1fe 0%,#f7faff 60%,#ffffff 100%)', '#c9d9f7'), w: wrap('linear-gradient(135deg,#25395c,#3f5f94)', 'rgba(37,57,92,.10)'), t: '#25395c', m: chip('#d3e0f8', '#25395c'), mi: '#25395c' };
+    const NO = 'No action is needed. Do not send resources to the school.', STAY = ' This notice stays until the drill ends.';
+    const base = [{ icon: 'buildings', text: p.school || 'School' }, { icon: 'shield-warning', text: p.alertType || 'Lockdown' }];
+    const timed = [...base, { icon: 'calendar-blank', text: p.when || '' }, { icon: 'timer', text: p.duration || '' }];
+    const K = {
+      scheduled: { icon: 'calendar-check', title: 'Drill scheduled', meta: timed, note: p.note, foot: NO, ack: true },
+      upcoming: { icon: 'clock-countdown', title: 'Drill in 24 hours', meta: timed, note: p.note, foot: NO + STAY, ack: false },
+      running: { icon: 'play-circle', title: 'Drill in progress', live: true, meta: [...base, { icon: 'clock', text: 'Until ' + (p.endTime || '') }], foot: 'Any alert from this school is part of the drill. ' + NO + STAY, ack: false },
+      rescheduled: { icon: 'calendar-dots', title: 'Drill rescheduled', meta: [...base, { icon: 'calendar-x', text: 'Was ' + (p.oldTime || '') }, { icon: 'calendar-check', text: 'Now ' + (p.newTime || '') }], foot: NO, ack: true },
+      cancelled: { icon: 'calendar-x', title: 'Drill cancelled', meta: [...base, { icon: 'calendar-x', text: 'Planned ' + (p.oldTime || p.when || '') }], foot: 'Nothing to do. The school was not tested.', ack: true }
+    }[k] || {};
+    return { cardStyle: S.c, iconWrap: S.w, titleColor: S.t, metaStyle: S.m, metaIcon: S.mi, icon: K.icon, title: K.title, live: !!K.live, meta: K.meta, hasNote: !!K.note, note: K.note || '', foot: K.foot, canAck: K.ack, onAck: p.onAcknowledge || (() => {}) };
+  }
+}
+</script>
+</body>
+</html>

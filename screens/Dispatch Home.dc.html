@@ -21,7 +21,7 @@
 <meta name="ext-resource-dependency" content="../uploads/pasted-1792699140619-0.png" data-resource-id="logoMid">
 <meta name="ext-resource-dependency" content="../uploads/pasted-1792699165946-0.png" data-resource-id="logoHigh">
 <meta name="ext-resource-dependency" content="../uploads/pasted-1792699233347-0.png" data-resource-id="logoCareer">
-<style>@keyframes ds-live{0%{box-shadow:0 0 0 0 rgba(37,57,92,.45)}70%{box-shadow:0 0 0 8px rgba(37,57,92,0)}100%{box-shadow:0 0 0 0 rgba(37,57,92,0)}}.ds-live{flex:none;width:9px;height:9px;border-radius:999px;background:#25395c;animation:ds-live 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.ds-live{animation:none}}.dh-main>*{flex-shrink:0}.dh-tk div[tabindex="0"]{padding-right:40px!important}</style>
+<style>.dh-main>*{flex-shrink:0}.dh-tk div[tabindex="0"]{padding-right:40px!important}</style>
 <template id="__bundler_thumbnail" data-bg-color="#25395c"><svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#25395c"></rect><rect x="120" y="120" width="200" height="560" fill="#fff" opacity=".4"></rect><rect x="360" y="120" width="720" height="80" rx="20" fill="#fff"></rect><rect x="360" y="240" width="720" height="60" rx="20" fill="#fff"></rect></svg></template>
 
 </helmet>
@@ -68,18 +68,7 @@
         </div>
       </sc-if>
 
-      <sc-for list="{{ drillBanners }}" as="b" hint-placeholder-count="0">
-        <div role="status" style="{{ b.cardStyle }}">
-          <div style="{{ b.iconWrap }}"><dc-import name="Icon" icon="{{ b.icon }}" weight="fill" size="22" color="#ffffff" hint-size="22px,22px"></dc-import></div>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><dc-import name="Pill" label="DRILL" variant="solid" size="xs" hint-size="60px,20px"></dc-import><span style="font-size:17px;font-weight:700;line-height:1.25;color:{{ b.titleColor }}">{{ b.title }}</span><sc-if value="{{ b.live }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px"><span class="ds-live"></span><span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#25395c">LIVE</span></span></sc-if></div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px 8px"><sc-for list="{{ b.meta }}" as="m" hint-placeholder-count="3"><span style="{{ b.metaStyle }}"><dc-import name="Icon" icon="{{ m.icon }}" weight="regular" size="16" color="{{ b.metaIcon }}" hint-size="16px,16px"></dc-import>{{ m.text }}</span></sc-for></div>
-            <sc-if value="{{ b.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.5;color:#374151">School's note: {{ b.note }}</span></sc-if>
-            <span style="display:inline-flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.4;color:#4b5563"><span style="flex:none;padding-top:1px;line-height:0"><dc-import name="Icon" icon="info" weight="regular" size="16" color="#6b7280" hint-size="16px,16px"></dc-import></span>{{ b.foot }}</span>
-          </div>
-          <sc-if value="{{ b.canAck }}" hint-placeholder-val="{{ false }}"><div style="flex:none;align-self:center"><dc-import name="Button" label="Acknowledge" variant="secondary" height="40" onClick="{{ b.onAck }}" hint-size="150px,40px"></dc-import></div></sc-if>
-        </div>
-      </sc-for>
+      <sc-for list="{{ drillBanners }}" as="b" hint-placeholder-count="0"><dc-import name="DrillBanner" kind="{{ b.kind }}" school="{{ b.school }}" alertType="{{ b.alertType }}" when="{{ b.when }}" duration="{{ b.duration }}" endTime="{{ b.endTime }}" note="{{ b.note }}" oldTime="{{ b.oldTime }}" newTime="{{ b.newTime }}" onAcknowledge="{{ b.onAck }}" hint-size="100%,150px"></dc-import></sc-for>
 
       <div style="background:#fff;border:1px solid #eef0f3;border-radius:16px;padding:16px 16px 14px 20px;display:flex;align-items:center;gap:18px;box-sizing:border-box;min-height:104px">
         <div style="{{ news.iconWrap }}"><dc-import name="Icon" icon="{{ news.icon }}" weight="fill" size="26" color="{{ news.iconColor }}" hint-size="26px,26px"></dc-import></div>
@@ -136,28 +125,13 @@ class Component extends DCLogic {
   DEV = [{ id: 'd1', fac: 'Bath Community Schools', kind: 'low', name: 'Smart Boot 01', loc: 'Bath Elementary · Room 534' }, { id: 'd2', fac: 'Bath Community Schools', kind: 'low', name: 'Smart Boot 02', loc: 'Bath Elementary · Room 331' }, { id: 'd3', fac: 'Bath Community Schools', kind: 'low', name: 'Smart Boot 03', loc: 'Bath Middle School · Room 214' }, { id: 'd4', fac: 'Monroe Public Schools', kind: 'low', name: 'Smart Boot 11', loc: 'Monroe High School · Gym Hall' }, { id: 'd5', fac: 'Monroe Public Schools', kind: 'low', name: 'Smart Boot 12', loc: 'Monroe High School · Room 108' }, { id: 'd6', fac: 'Monroe Public Schools', kind: 'low', name: 'Smart Boot 14', loc: 'Monroe Elementary · Library' }, { id: 'd7', fac: 'Monroe Public Schools', kind: 'low', name: 'Smart Boot 15', loc: 'Monroe Elementary · Room 22' }, { id: 'd8', fac: 'Monroe Public Schools', kind: 'low', name: 'Smart Boot 18', loc: 'Monroe Middle School · Room 301' }, { id: 'd9', fac: 'Monroe Public Schools', kind: 'pull', name: 'Pull Box 04', loc: 'Monroe High School · Main Office' }, { id: 'd10', fac: 'Monroe Public Schools', kind: 'pull', name: 'Pull Box 07', loc: 'Monroe Middle School · Cafeteria' }, { id: 'd11', fac: 'Monroe Public Schools', kind: 'off', name: 'Tablet 09', loc: 'Monroe Elementary · Front Desk' }, { id: 'd12', fac: 'Airport Community Schools', kind: 'low', name: 'Smart Boot 21', loc: 'Airport High School · Room 112' }, { id: 'd13', fac: 'Dundee Community Schools', kind: 'pull', name: 'Pull Box 02', loc: 'Dundee Elementary · Main Office' }];
   KIND = { low: ['Low battery', 'Replace Battery'], pull: ['Pull & replace', 'Device malfunctioning'], off: ['Offline', 'Device not functioning'] };
   componentDidMount() { this._rs = () => this.forceUpdate(); window.addEventListener('resize', this._rs); }
-  DRILL = { school: 'Bath Middle School', district: 'Bath Community Schools', type: 'Lockdown + Secure mode', when: 'Thu, Nov 12, 9:30 AM', end: '10:30 AM', dur: '1 hour', note: 'Main building only. Alert goes out at 9:45.' };
+  DRILL = { school: 'Bath Middle School', type: 'Lockdown + Secure mode', when: 'Thu, Nov 12, 9:30 AM', end: '10:30 AM', dur: '1 hour', note: 'Main building only. Alert goes out at 9:45.' };
   dAdd(b) { this.setState(s => ({ dBan: [b, ...s.dBan.filter(x => x.id !== b.id)] })); }
   dDel(ids) { this.setState(s => ({ dBan: s.dBan.filter(x => !ids.includes(x.id)) })); }
   drillVals() {
-    const st = this.state, D = this.DRILL, when = st.dWhen || D.when, rank = { persist: 0, cancelled: 1, changed: 1, scheduled: 2 };
-    const where = D.school + ', ' + D.district;
-    const card = (bg, bd) => 'box-sizing:border-box;border-radius:18px;border:1px solid ' + bd + ';background:' + bg + ';box-shadow:0 8px 24px rgba(37,57,92,.08);padding:14px 20px 14px 16px;display:flex;align-items:flex-start;gap:16px';
-    const wrap = (g, ring) => 'flex:none;width:44px;height:44px;border-radius:999px;background:' + g + ';box-shadow:0 0 0 4px ' + ring + ';display:flex;align-items:center;justify-content:center;margin-top:2px';
-    const meta = (bd, col) => 'display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid ' + bd + ';font-size:13px;font-weight:600;color:' + col;
-    const BLUE = { c: card('linear-gradient(135deg,#eaf1fe 0%,#f7faff 60%,#ffffff 100%)', '#c9d9f7'), w: wrap('linear-gradient(135deg,#25395c,#3f5f94)', 'rgba(37,57,92,.10)'), t: '#25395c', m: meta('#d3e0f8', '#25395c'), mi: '#25395c' };
-    const GREY = { c: card('linear-gradient(135deg,#f1f3f6 0%,#f8f9fb 60%,#ffffff 100%)', '#dfe3ea'), w: wrap('linear-gradient(135deg,#6b7280,#9aa1ac)', 'rgba(107,114,128,.12)'), t: '#374151', m: meta('#dfe3ea', '#374151'), mi: '#6b7280' };
-    const NO = 'No action is needed. Do not send resources to the school.';
-    const base = [{ icon: 'buildings', text: D.school }, { icon: 'shield-warning', text: D.type }];
-    const make = b => {
-      if (b.id === 'scheduled') return { S: BLUE, icon: 'calendar-check', title: 'Drill scheduled', meta: [...base, { icon: 'calendar-blank', text: when }, { icon: 'timer', text: D.dur }], note: D.note, foot: NO, canAck: true };
-      if (b.id === 'persist') return b.stage === 'running'
-        ? { S: BLUE, icon: 'play-circle', title: 'Drill in progress', live: true, meta: [...base, { icon: 'clock', text: 'Until ' + D.end }], note: '', foot: 'Any alert from this school is part of the drill. ' + NO + ' This notice stays until the drill ends.', canAck: false }
-        : { S: BLUE, icon: 'clock-countdown', title: 'Drill in 24 hours', meta: [...base, { icon: 'calendar-blank', text: when }, { icon: 'timer', text: D.dur }], note: D.note, foot: NO + ' This notice stays until the drill ends.', canAck: false };
-      if (b.id === 'changed') return { S: BLUE, icon: 'calendar-dots', title: 'Drill rescheduled', meta: [...base, { icon: 'calendar-x', text: 'Was ' + b.from }, { icon: 'calendar-check', text: 'Now ' + b.to }], note: '', foot: NO, canAck: true };
-      return { S: GREY, icon: 'calendar-x', title: 'Drill cancelled', meta: [...base, { icon: 'calendar-x', text: 'Planned ' + (b.from || when) }], note: '', foot: 'Nothing to do. The school was not tested.', canAck: true };
-    };
-    const banners = [...st.dBan].sort((a, b) => rank[a.id] - rank[b.id]).map(b => { const m = make(b), S = m.S; return { cardStyle: S.c, iconWrap: S.w, titleColor: S.t, metaStyle: S.m, metaIcon: S.mi, icon: m.icon, title: m.title, live: !!m.live, meta: m.meta, hasNote: !!m.note, note: m.note, foot: m.foot, canAck: m.canAck, onAck: () => this.dDel([b.id]) }; });
+    const D = this.DRILL, when = this.state.dWhen || D.when, rank = { persist: 0, cancelled: 1, changed: 1, scheduled: 2 };
+    const kindOf = b => b.id === 'persist' ? (b.stage === 'running' ? 'running' : 'upcoming') : b.id === 'changed' ? 'rescheduled' : b.id;
+    const banners = [...this.state.dBan].sort((a, b) => rank[a.id] - rank[b.id]).map(b => ({ kind: kindOf(b), school: D.school, alertType: D.type, when, duration: D.dur, endTime: D.end, note: D.note, oldTime: b.from || '', newTime: b.to || '', onAck: () => this.dDel([b.id]) }));
     return { drillBanners: banners };
   }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); }

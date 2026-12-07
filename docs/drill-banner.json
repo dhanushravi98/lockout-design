@@ -1,0 +1,277 @@
+{
+ "id": "drill-banner",
+ "title": "Drill banner",
+ "component": "DrillBanner",
+ "file": "components/DrillBanner.dc.html",
+ "status": "Approved",
+ "hintSize": "100%,150px",
+ "previewWidth": "820px",
+ "description": "Notice that tells dispatch about a school drill, so dispatch does not respond or send resources. It only informs; it approves nothing. Five kinds: scheduled, 24 hours before, running (with a live dot), rescheduled and cancelled. Blue for all but cancelled, which is grey. The title, icon, meta chips and info line come from the kind. The screen decides which banners show, their order, and what Acknowledge does. Behaviour is in specs/Drill Banners.md.",
+ "base": {
+  "kind": "scheduled",
+  "school": "Bath Middle School",
+  "alertType": "Lockdown + Secure mode",
+  "when": "Thu, Nov 12, 9:30 AM",
+  "duration": "1 hour",
+  "note": "Main building only. Alert goes out at 9:45."
+ },
+ "controls": [
+  {
+   "label": "Kind",
+   "type": "seg",
+   "prop": "kind",
+   "options": [
+    [
+     "scheduled",
+     "scheduled"
+    ],
+    [
+     "upcoming",
+     "upcoming"
+    ],
+    [
+     "running",
+     "running"
+    ],
+    [
+     "rescheduled",
+     "rescheduled"
+    ],
+    [
+     "cancelled",
+     "cancelled"
+    ]
+   ],
+   "default": 0
+  },
+  {
+   "label": "School",
+   "type": "text",
+   "prop": "school",
+   "default": "Bath Middle School"
+  },
+  {
+   "label": "Alert type",
+   "type": "seg",
+   "prop": "alertType",
+   "options": [
+    [
+     "Lockdown",
+     "Lockdown"
+    ],
+    [
+     "Secure mode",
+     "Secure mode"
+    ],
+    [
+     "Lockdown + Secure mode",
+     "Lockdown + Secure mode"
+    ]
+   ],
+   "default": 2
+  },
+  {
+   "label": "Date and time",
+   "type": "text",
+   "prop": "when",
+   "default": "Thu, Nov 12, 9:30 AM"
+  },
+  {
+   "label": "Duration",
+   "type": "text",
+   "prop": "duration",
+   "default": "1 hour"
+  },
+  {
+   "label": "End time",
+   "type": "text",
+   "prop": "endTime",
+   "default": "10:30 AM"
+  },
+  {
+   "label": "School's note",
+   "type": "text",
+   "prop": "note",
+   "default": "Main building only. Alert goes out at 9:45."
+  },
+  {
+   "label": "Old time",
+   "type": "text",
+   "prop": "oldTime",
+   "default": "Thu, Nov 12, 9:30 AM"
+  },
+  {
+   "label": "New time",
+   "type": "text",
+   "prop": "newTime",
+   "default": "Sat, Nov 14, 10:00 AM"
+  }
+ ],
+ "props": [
+  {
+   "n": "kind",
+   "t": "'scheduled' | 'upcoming' | 'running' | 'rescheduled' | 'cancelled'",
+   "d": "'scheduled'",
+   "x": "Sets the title, icon, chips, info line and whether Acknowledge shows."
+  },
+  {
+   "n": "school",
+   "t": "string",
+   "d": "-",
+   "x": "School chip (buildings icon)."
+  },
+  {
+   "n": "alertType",
+   "t": "'Lockdown' | 'Secure mode' | 'Lockdown + Secure mode'",
+   "d": "'Lockdown'",
+   "x": "Alert type chip (shield-warning icon)."
+  },
+  {
+   "n": "when",
+   "t": "string",
+   "d": "-",
+   "x": "Date and time chip. Scheduled and upcoming. For cancelled, used as the planned time when oldTime is empty."
+  },
+  {
+   "n": "duration",
+   "t": "string",
+   "d": "-",
+   "x": "Duration chip. Scheduled and upcoming."
+  },
+  {
+   "n": "endTime",
+   "t": "string",
+   "d": "-",
+   "x": "Shown as \"Until {endTime}\". Running only."
+  },
+  {
+   "n": "note",
+   "t": "string",
+   "d": "-",
+   "x": "School's note line. Scheduled and upcoming only; hidden when empty."
+  },
+  {
+   "n": "oldTime",
+   "t": "string",
+   "d": "-",
+   "x": "\"Was {oldTime}\" on rescheduled; \"Planned {oldTime}\" on cancelled."
+  },
+  {
+   "n": "newTime",
+   "t": "string",
+   "d": "-",
+   "x": "\"Now {newTime}\". Rescheduled only."
+  },
+  {
+   "n": "onAcknowledge",
+   "t": "() => void",
+   "d": "-",
+   "x": "Called when Acknowledge is pressed. The button shows on scheduled, rescheduled and cancelled only."
+  }
+ ],
+ "values": [
+  {
+   "k": "Card",
+   "v": "full width, radius 18px, padding 14px 20px 14px 16px, gap 16px, shadow 0 8px 24px rgba(37,57,92,.08)"
+  },
+  {
+   "k": "Blue tone",
+   "v": "gradient 135deg #eaf1fe, #f7faff, #ffffff; border #c9d9f7; title #25395c"
+  },
+  {
+   "k": "Grey tone (cancelled)",
+   "v": "gradient 135deg #f1f3f6, #f8f9fb, #ffffff; border #dfe3ea; title #374151"
+  },
+  {
+   "k": "Icon",
+   "v": "44px circle, white fill icon 22px, soft 4px ring. Blue #25395c to #3f5f94; grey #6b7280 to #9aa1ac"
+  },
+  {
+   "k": "Label",
+   "v": "Pill solid xs \"DRILL\""
+  },
+  {
+   "k": "Title",
+   "v": "17px / 700"
+  },
+  {
+   "k": "Meta chips",
+   "v": "28px high, fully rounded, 13px / 600, white at 85%, 1px border (blue #d3e0f8, grey #dfe3ea), 16px regular icon"
+  },
+  {
+   "k": "Note",
+   "v": "14px, #374151"
+  },
+  {
+   "k": "Info line",
+   "v": "13px, #4b5563, info icon 16px #6b7280"
+  },
+  {
+   "k": "Live dot",
+   "v": "9px #25395c with a pulse; the pulse stops with reduced motion. LIVE 12px / 700"
+  },
+  {
+   "k": "Acknowledge",
+   "v": "Button secondary, 40px"
+  }
+ ],
+ "grids": [
+  {
+   "title": "Kinds",
+   "cellWidth": 820,
+   "items": [
+    {
+     "label": "scheduled",
+     "props": {
+      "school": "Bath Middle School",
+      "alertType": "Lockdown + Secure mode",
+      "kind": "scheduled",
+      "when": "Thu, Nov 12, 9:30 AM",
+      "duration": "1 hour",
+      "note": "Main building only. Alert goes out at 9:45."
+     }
+    },
+    {
+     "label": "upcoming (24 hours before)",
+     "props": {
+      "school": "Bath Middle School",
+      "alertType": "Lockdown + Secure mode",
+      "kind": "upcoming",
+      "when": "Thu, Nov 12, 9:30 AM",
+      "duration": "1 hour",
+      "note": "Main building only. Alert goes out at 9:45."
+     }
+    },
+    {
+     "label": "running",
+     "props": {
+      "school": "Bath Middle School",
+      "alertType": "Lockdown + Secure mode",
+      "kind": "running",
+      "endTime": "10:30 AM"
+     }
+    },
+    {
+     "label": "rescheduled",
+     "props": {
+      "school": "Bath Middle School",
+      "alertType": "Lockdown + Secure mode",
+      "kind": "rescheduled",
+      "oldTime": "Thu, Nov 12, 9:30 AM",
+      "newTime": "Sat, Nov 14, 10:00 AM"
+     }
+    },
+    {
+     "label": "cancelled",
+     "props": {
+      "school": "Bath Middle School",
+      "alertType": "Lockdown + Secure mode",
+      "kind": "cancelled",
+      "oldTime": "Thu, Nov 12, 9:30 AM"
+     }
+    }
+   ]
+  }
+ ],
+ "usedIn": "Dispatch Home (below any live alert banner, above the news strip)."
+}

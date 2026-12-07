@@ -81,7 +81,8 @@
     "progress-bar",
     "toast",
     "progress-steps",
-    "timeline"
+    "timeline",
+    "drill-banner"
    ]
   },
   {
