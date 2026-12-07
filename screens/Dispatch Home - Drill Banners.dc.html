@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@keyframes ds-live{0%{box-shadow:0 0 0 0 rgba(37,57,92,.45)}70%{box-shadow:0 0 0 8px rgba(37,57,92,0)}100%{box-shadow:0 0 0 0 rgba(37,57,92,0)}}.ds-live{flex:none;width:9px;height:9px;border-radius:999px;background:#25395c;animation:ds-live 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.ds-live{animation:none}}</style>
+</helmet>
+<div style="box-sizing:border-box;width:100%;max-width:960px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#111827">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:2px 4px"><span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#9aa1ac">DEMO: SIMULATE A DRILL NOTICE</span><sc-for list="{{ dChips }}" as="c" hint-placeholder-count="6"><dc-import name="Chip" label="{{ c.label }}" selected="{{ false }}" onClick="{{ c.onClick }}" hint-size="170px,32px"></dc-import></sc-for></div>
+      <sc-for list="{{ drillBanners }}" as="b" hint-placeholder-count="0">
+        <div role="status" style="{{ b.cardStyle }}">
+          <div style="{{ b.iconWrap }}"><dc-import name="Icon" icon="{{ b.icon }}" weight="fill" size="22" color="#ffffff" hint-size="22px,22px"></dc-import></div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><dc-import name="Pill" label="DRILL" variant="solid" size="xs" hint-size="60px,20px"></dc-import><span style="font-size:17px;font-weight:700;line-height:1.25;color:{{ b.titleColor }}">{{ b.title }}</span><sc-if value="{{ b.live }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px"><span class="ds-live"></span><span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#25395c">LIVE</span></span></sc-if></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 8px"><sc-for list="{{ b.meta }}" as="m" hint-placeholder-count="3"><span style="{{ b.metaStyle }}"><dc-import name="Icon" icon="{{ m.icon }}" weight="regular" size="16" color="{{ b.metaIcon }}" hint-size="16px,16px"></dc-import>{{ m.text }}</span></sc-for></div>
+            <sc-if value="{{ b.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.5;color:#374151">School's note: {{ b.note }}</span></sc-if>
+            <span style="display:inline-flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.4;color:#4b5563"><span style="flex:none;padding-top:1px;line-height:0"><dc-import name="Icon" icon="info" weight="regular" size="16" color="#6b7280" hint-size="16px,16px"></dc-import></span>{{ b.foot }}</span>
+          </div>
+          <sc-if value="{{ b.canAck }}" hint-placeholder-val="{{ false }}"><div style="flex:none;align-self:center"><dc-import name="Button" label="Acknowledge" variant="secondary" height="40" onClick="{{ b.onAck }}" hint-size="150px,40px"></dc-import></div></sc-if>
+        </div>
+      </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dBan: [], dWhen: '' };
+  DRILL = { school: 'Bath Middle School', district: 'Bath Community Schools', type: 'Lockdown + Secure mode', when: 'Thu, Nov 12, 9:30 AM', end: '10:30 AM', dur: '1 hour', note: 'Main building only. Alert goes out at 9:45.' };
+  dAdd(b) { this.setState(s => ({ dBan: [b, ...s.dBan.filter(x => x.id !== b.id)] })); }
+  dDel(ids) { this.setState(s => ({ dBan: s.dBan.filter(x => !ids.includes(x.id)) })); }
+  drillVals() {
+    const st = this.state, D = this.DRILL, when = st.dWhen || D.when, rank = { persist: 0, cancelled: 1, changed: 1, scheduled: 2 };
+    const where = D.school + ', ' + D.district;
+    const card = (bg, bd) => 'box-sizing:border-box;border-radius:18px;border:1px solid ' + bd + ';background:' + bg + ';box-shadow:0 8px 24px rgba(37,57,92,.08);padding:14px 20px 14px 16px;display:flex;align-items:flex-start;gap:16px';
+    const wrap = (g, ring) => 'flex:none;width:44px;height:44px;border-radius:999px;background:' + g + ';box-shadow:0 0 0 4px ' + ring + ';display:flex;align-items:center;justify-content:center;margin-top:2px';
+    const meta = (bd, col) => 'display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid ' + bd + ';font-size:13px;font-weight:600;color:' + col;
+    const BLUE = { c: card('linear-gradient(135deg,#eaf1fe 0%,#f7faff 60%,#ffffff 100%)', '#c9d9f7'), w: wrap('linear-gradient(135deg,#25395c,#3f5f94)', 'rgba(37,57,92,.10)'), t: '#25395c', m: meta('#d3e0f8', '#25395c'), mi: '#25395c' };
+    const GREY = { c: card('linear-gradient(135deg,#f1f3f6 0%,#f8f9fb 60%,#ffffff 100%)', '#dfe3ea'), w: wrap('linear-gradient(135deg,#6b7280,#9aa1ac)', 'rgba(107,114,128,.12)'), t: '#374151', m: meta('#dfe3ea', '#374151'), mi: '#6b7280' };
+    const NO = 'No action is needed. Do not send resources to the school.';
+    const base = [{ icon: 'buildings', text: D.school }, { icon: 'shield-warning', text: D.type }];
+    const make = b => {
+      if (b.id === 'scheduled') return { S: BLUE, icon: 'calendar-check', title: 'Drill scheduled', meta: [...base, { icon: 'calendar-blank', text: when }, { icon: 'timer', text: D.dur }], note: D.note, foot: NO, canAck: true };
+      if (b.id === 'persist') return b.stage === 'running'
+        ? { S: BLUE, icon: 'play-circle', title: 'Drill in progress', live: true, meta: [...base, { icon: 'clock', text: 'Until ' + D.end }], note: '', foot: 'Any alert from this school is part of the drill. ' + NO + ' This notice stays until the drill ends.', canAck: false }
+        : { S: BLUE, icon: 'clock-countdown', title: 'Drill in 24 hours', meta: [...base, { icon: 'calendar-blank', text: when }, { icon: 'timer', text: D.dur }], note: D.note, foot: NO + ' This notice stays until the drill ends.', canAck: false };
+      if (b.id === 'changed') return { S: BLUE, icon: 'calendar-dots', title: 'Drill rescheduled', meta: [...base, { icon: 'calendar-x', text: 'Was ' + b.from }, { icon: 'calendar-check', text: 'Now ' + b.to }], note: '', foot: NO, canAck: true };
+      return { S: GREY, icon: 'calendar-x', title: 'Drill cancelled', meta: [...base, { icon: 'calendar-x', text: 'Planned ' + (b.from || when) }], note: '', foot: 'Nothing to do. The school was not tested.', canAck: true };
+    };
+    const banners = [...st.dBan].sort((a, b) => rank[a.id] - rank[b.id]).map(b => { const m = make(b), S = m.S; return { cardStyle: S.c, iconWrap: S.w, titleColor: S.t, metaStyle: S.m, metaIcon: S.mi, icon: m.icon, title: m.title, live: !!m.live, meta: m.meta, hasNote: !!m.note, note: m.note, foot: m.foot, canAck: m.canAck, onAck: () => this.dDel([b.id]) }; });
+    const NEWW = 'Sat, Nov 14, 10:00 AM';
+    return { drillBanners: banners, dChips: [
+      { label: 'Drill scheduled', onClick: () => this.dAdd({ id: 'scheduled' }) },
+      { label: '24 hours before', onClick: () => this.dAdd({ id: 'persist', stage: 'upcoming' }) },
+      { label: 'Drill running', onClick: () => this.dAdd({ id: 'persist', stage: 'running' }) },
+      { label: 'Drill ended', onClick: () => this.dDel(['persist']) },
+      { label: 'Rescheduled', onClick: () => { this.setState(s => ({ dWhen: NEWW })); this.dAdd({ id: 'changed', from: 'Thu, Nov 12, 9:30 AM', to: NEWW }); } },
+      { label: 'Cancelled', onClick: () => { this.dDel(['persist', 'scheduled', 'changed']); this.dAdd({ id: 'cancelled', from: when }); } },
+      { label: 'Clear all', onClick: () => this.setState({ dBan: [], dWhen: '' }) }
+    ] };
+  }
+  renderVals() { return this.drillVals(); }
+}
+</script>
+</body>
+</html>

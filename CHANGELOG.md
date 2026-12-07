@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.25 (draft)
+- New screen: screens/Dispatch Home - Drill Banners.dc.html, the dispatch notices for scheduled drills: scheduled, 24 hours before, running (with a live dot), rescheduled and cancelled. Spec in specs/Drill Banners.md. No component changes.
+- Dispatch Home: the five drill banners are built in, below the Secure Mode alert and above the news strip, seeded with a running and a scheduled banner (demo data). The demo row is not included.
+
 ## v0.9.24 (draft)
 - New screen: screens/District Home - Device Health.dc.html, the District Home with device health. A primary split button Do a health check (the chevron part opens a settings pane to schedule the daily automatic check) and Check this facility on each row; a health row under each facility with the last updated time, healthy, low battery and offline counts (icons and numbers, tooltips on every status), a 10 second result and a Missed in the last check log; expandable details by device type with a needs attention list and Report an issue. A floating progress card follows the check through the backend steps (waiting, assigned, collecting, paused, saving, completed, failed), can be hidden to a small pill, and shows a "taking longer than usual" notice. Spec: specs/Device Health.md. The backend does not poll on a schedule yet.
 - Stat card: new optional prop compact (stacks the icon above the number below 150px wide). Off by default.
